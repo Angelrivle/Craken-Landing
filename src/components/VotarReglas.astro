@@ -1,0 +1,60 @@
+---
+import { RULES, SERVER } from '../data/craken';
+---
+
+<!-- Minimal Vote Strip -->
+<section id="votar" class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+  <div class="reveal spotlight-card flex flex-col items-center justify-between gap-6 rounded-3xl px-7 py-8 text-center sm:flex-row sm:px-10 sm:text-left">
+    <div>
+      <p class="text-xs font-bold tracking-wider text-cyan-600 uppercase">Votaciones · Próximamente</p>
+      <h2 class="mt-1.5 font-[var(--font-display)] text-2xl font-extrabold tracking-tight text-slate-900">
+        Pronto abriremos las votaciones
+      </h2>
+      <p class="mt-1.5 text-sm text-slate-500">
+        Votar lleva diez segundos y nos ayuda un montón. Te avisamos por Discord en cuanto estén listas.
+      </p>
+    </div>
+
+    <a
+      href={SERVER.discordUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-ocean btn-sheen inline-flex shrink-0 items-center gap-2 rounded-full px-6 py-3 text-xs font-bold text-white sm:text-sm"
+    >
+      Enterarme en Discord
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- Minimal Rules Grid -->
+<section id="reglas" class="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-24">
+  <div class="reveal mx-auto max-w-xl text-center">
+    <h2 class="font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      <span class="text-ocean-grad">Reglas</span>
+    </h2>
+    <p class="mt-3 text-base text-slate-500">
+      Pocas, y de sentido común.
+    </p>
+  </div>
+
+  <div class="mt-12 grid gap-4 sm:grid-cols-2">
+    {
+      RULES.map((rule, idx) => (
+        <article
+          class="reveal spotlight-card flex items-start gap-5 rounded-3xl p-7"
+          style={`transition-delay: ${idx * 70}ms;`}
+        >
+          <span class="font-mono text-xs font-bold text-cyan-600 pt-1">{rule.number}</span>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">{rule.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-500">{rule.description}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

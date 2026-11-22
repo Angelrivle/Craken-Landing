@@ -1,0 +1,84 @@
+---
+import { MODALITIES, SERVER } from '../data/craken';
+---
+
+<section id="modalidades" class="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-24">
+  <div class="reveal mx-auto max-w-xl text-center">
+    <h2 class="font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      Nuestras <span class="text-ocean-grad">modalidades</span>
+    </h2>
+    <p class="mt-3 text-base text-slate-500">
+      Esto es lo que tenemos ahora mismo.
+    </p>
+  </div>
+
+  <div class="mt-12 grid gap-5 md:grid-cols-2">
+    {
+      MODALITIES.map((mod, idx) => (
+        <article
+          class="reveal spotlight-card group flex flex-col justify-between rounded-3xl p-8 sm:p-9"
+          style={`transition-delay: ${idx * 90}ms;`}
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <span
+                class={`text-xs font-bold tracking-wider uppercase ${
+                  mod.accent === 'emerald' ? 'text-emerald-600' : 'text-cyan-600'
+                }`}
+              >
+                {mod.tag}
+              </span>
+              <span
+                class={`h-2 w-2 rounded-full ${
+                  mod.accent === 'emerald' ? 'bg-emerald-500' : 'bg-cyan-500'
+                }`}
+              />
+            </div>
+
+            <h3 class="mt-4 font-[var(--font-display)] text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              {mod.name}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-500 sm:text-base">
+              {mod.description}
+            </p>
+          </div>
+
+          <div class="mt-8 flex items-center justify-between border-t border-slate-900/6 pt-5">
+            <span class="text-xs font-medium text-slate-400">
+              {mod.highlights.join(' · ')}
+            </span>
+
+            {mod.id === 'survival' ? (
+              <button
+                type="button"
+                data-copy-ip
+                data-copy-value={SERVER.ip}
+                data-default-label="Jugar"
+                class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-sm font-bold text-cyan-700 transition-colors hover:text-cyan-900"
+              >
+                <span data-copy-label>Jugar</span>
+                <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            ) : (
+              <a
+                href={SERVER.discordUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-cyan-700 transition-colors hover:text-cyan-900"
+              >
+                Discord
+                <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

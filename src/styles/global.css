@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #f6fbff;
+  --primary: #06b6d4;
+  --secondary: #3b82f6;
+  --accent: #22c55e;
+  --text: #0f172a;
+  --muted: #64748b;
+  --line: rgba(15, 23, 42, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Ultra-clean subtle ambient canvas */
+.minimal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(50rem 36rem at 15% 12%, rgba(6, 182, 212, 0.08), transparent 65%),
+    radial-gradient(45rem 32rem at 85% 42%, rgba(59, 130, 246, 0.07), transparent 65%),
+    linear-gradient(180deg, #f3faff 0%, #f8fcff 55%, #f2f9ff 100%);
+}
+
+/* Top scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, #22c55e, #06b6d4, #3b82f6);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.65);
+  transition: width 60ms linear;
+}
+
+/* Minimalist Hero Ocean Mesh */
+.hero-ocean {
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(255, 255, 255, 0.38), transparent 68%),
+    radial-gradient(48% 45% at 85% 90%, rgba(45, 212, 191, 0.38), transparent 65%),
+    radial-gradient(50% 45% at 15% 85%, rgba(125, 211, 252, 0.42), transparent 65%),
+    linear-gradient(180deg, #7dd3fc 0%, #38bdf8 28%, #0ea5e9 66%, #0284c7 100%);
+}
+
+/* Interactive cursor caustic in hero */
+.hero-cursor-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--hx, 50%) var(--hy, 40%),
+    rgba(255, 255, 255, 0.2),
+    transparent 65%
+  );
+  transition: opacity 0.4s ease;
+}
+
+/* Flowing animated ocean text gradient */
+@keyframes gradFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-ocean-grad {
+  background: linear-gradient(120deg, #06b6d4, #3b82f6, #14b8a6, #06b6d4);
+  background-size: 220% 220%;
+  animation: gradFlow 7s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Minimalist Hairline Surface with Cursor Spotlight */
+.spotlight-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px -16px rgba(2, 132, 199, 0.14);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(6, 182, 212, 0.12),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(6, 182, 212, 0.28);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 20px 38px -18px rgba(6, 182, 212, 0.2);
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Frosted dark pill for Hero IP */
+.glass-dark {
+  background: rgba(6, 24, 48, 0.32);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 16px 36px -14px rgba(2, 32, 71, 0.32);
+}
+
+/* Minimalist Navbar Pill */
+.nav-pill {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 28px -12px rgba(2, 132, 199, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-pill.scrolled {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 36px -14px rgba(2, 132, 199, 0.2), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.nav-link.is-active {
+  color: #0e7490;
+  background: rgba(6, 182, 212, 0.11);
+}
+
+/* Bulletproof state styles for tabs, filters & FAQ */
+.edition-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -4px rgba(6, 182, 212, 0.5);
+}
+
+.edition-tab[aria-selected="false"] {
+  background: transparent;
+  color: #475569;
+}
+
+.edition-tab[aria-selected="false"]:hover {
+  color: #0f172a;
+}
+
+.staff-filter-btn[data-active="true"] {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.staff-filter-btn[data-active="false"] {
+  background: rgba(255, 255, 255, 0.78);
+  color: #475569;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.staff-filter-btn[data-active="false"]:hover {
+  border-color: rgba(6, 182, 212, 0.35);
+  color: #0e7490;
+}
+
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+/* Buttons with subtle sheen sweep */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+.btn-play {
+  background: linear-gradient(135deg, #22c55e 0%, #14b8a6 100%);
+  box-shadow: 0 12px 26px -10px rgba(20, 184, 166, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-play:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 18px 32px -10px rgba(20, 184, 166, 0.65);
+}
+
+.btn-discord {
+  background: linear-gradient(135deg, #7983ff 0%, #5865f2 100%);
+  box-shadow: 0 12px 26px -10px rgba(88, 101, 242, 0.5);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-discord:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 18px 32px -10px rgba(88, 101, 242, 0.62);
+}
+
+.btn-ocean {
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  box-shadow: 0 10px 22px -10px rgba(6, 182, 212, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-ocean:hover {
+  filter: brightness(1.05);
+}
+
+.btn-ocean.copied {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  box-shadow: 0 10px 22px -10px rgba(34, 197, 94, 0.55);
+}
+
+/* Delicate ambient light beams */
+.ambient-beam {
+  position: absolute;
+  top: -15%;
+  width: 22%;
+  height: 115%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.03) 50%, transparent 80%);
+  filter: blur(28px);
+  transform-origin: top center;
+  animation: beamFloat 14s ease-in-out infinite alternate;
+}
+
+@keyframes beamFloat {
+  0% {
+    transform: rotate(-12deg) translateX(-16px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotate(-6deg) translateX(18px);
+    opacity: 0.78;
+  }
+}
+
+/* Minimal micro-particles rising gently */
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-95vh) translateX(var(--drift, 16px));
+    opacity: 0;
+  }
+}
+
+.micro-dot {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+  animation: particleRise var(--dur, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Gentle continuous wave */
+@keyframes waveDrift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.wave-slow {
+  animation: waveDrift 24s linear infinite;
+}
+
+.wave-fast {
+  animation: waveDrift 16s linear infinite reverse;
+}
+
+/* Blur-fade scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(6px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Floating ambient orb */
+@keyframes orbDrift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(16px, -14px) scale(1.05);
+  }
+}
+
+.orb-drift {
+  animation: orbDrift 11s ease-in-out infinite;
+}
+
+/* Toast */
+.toast-pill {
+  transform: translate(-50%, 16px) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.toast-pill.show {
+  transform: translate(-50%, 0) scale(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-beam,
+  .micro-dot,
+  .wave-slow,
+  .wave-fast,
+  .orb-drift,
+  .text-ocean-grad {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

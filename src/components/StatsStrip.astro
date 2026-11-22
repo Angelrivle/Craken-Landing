@@ -1,0 +1,45 @@
+---
+import { MODALITIES, SERVER, TOTAL_STAFF } from '../data/craken';
+---
+
+<section class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+  <div class="reveal spotlight-card rounded-3xl px-6 py-9 sm:px-10">
+    <div class="grid grid-cols-2 gap-8 lg:grid-cols-4 lg:divide-x lg:divide-slate-900/6">
+      <div class="text-center">
+        <div id="statMcPlayers" class="font-[var(--font-display)] text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+          —
+        </div>
+        <div id="statMcMax" class="mt-1 text-xs font-medium text-slate-500">
+          Online (de {SERVER.maxPlayersFallback})
+        </div>
+      </div>
+
+      <div class="text-center lg:pl-6">
+        <div
+          data-count-to={TOTAL_STAFF}
+          class="font-[var(--font-display)] text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums"
+        >
+          {TOTAL_STAFF}
+        </div>
+        <div class="mt-1 text-xs font-medium text-slate-500">En el staff</div>
+      </div>
+
+      <div class="text-center lg:pl-6">
+        <div
+          data-count-to={MODALITIES.length}
+          class="font-[var(--font-display)] text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums"
+        >
+          {MODALITIES.length}
+        </div>
+        <div class="mt-1 text-xs font-medium text-slate-500">Modalidades</div>
+      </div>
+
+      <div class="text-center lg:pl-6">
+        <div class="font-[var(--font-display)] text-2xl leading-[2.5rem] font-extrabold tracking-tight text-ocean-grad">
+          Java &amp; Bedrock
+        </div>
+        <div class="mt-1 text-xs font-medium text-slate-500">Ediciones</div>
+      </div>
+    </div>
+  </div>
+</section>
